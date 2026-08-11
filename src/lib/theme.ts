@@ -7,16 +7,18 @@ export type Theme = "dark" | "light";
 const STORAGE_KEY = "madlabs-theme";
 
 export function getStoredTheme(): Theme {
-  if (typeof window === "undefined") return "dark";
-  const stored = window.localStorage.getItem(STORAGE_KEY);
-  if (stored === "light" || stored === "dark") return stored;
   return "dark";
 }
 
 export function applyTheme(theme: Theme) {
   document.documentElement.setAttribute("data-theme", theme);
   document.documentElement.style.colorScheme = theme;
-  window.localStorage.setItem(STORAGE_KEY, theme);
+  // Preference is session-only; next open always starts in dark
+  try {
+    window.sessionStorage.setItem(STORAGE_KEY, theme);
+  } catch {
+    /* ignore */
+  }
 }
 
 export function useTheme() {
@@ -26,15 +28,15 @@ export function useTheme() {
   useEffect(() => {
     const current =
       (document.documentElement.getAttribute("data-theme") as Theme | null) ||
-      getStoredTheme();
-    setThemeState(current);
+      "dark";
+    setThemeState(current === "light" ? "light" : "dark");
     setReady(true);
 
     const obs = new MutationObserver(() => {
       const next =
         (document.documentElement.getAttribute("data-theme") as Theme | null) ||
         "dark";
-      setThemeState(next);
+      setThemeState(next === "light" ? "light" : "dark");
     });
     obs.observe(document.documentElement, {
       attributes: true,

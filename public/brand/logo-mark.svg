@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9B2FCF"/>
+      <stop offset="50%" stop-color="#5B6FD6"/>
+      <stop offset="100%" stop-color="#2F8BF0"/>
+    </linearGradient>
+  </defs>
+  <!-- Official MadLabs nested mountain / M mark (stroke paths) -->
+  <g fill="none" stroke="url(#g)" stroke-width="20" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Outer twin peaks -->
+    <path d="M36 178 V78 L130 178 L180 100 L230 178 L324 78 V178"/>
+    <!-- Mid nest -->
+    <path d="M70 178 V108 L130 178 L180 130 L230 178 L290 108 V178"/>
+    <!-- Inner nest -->
+    <path d="M104 178 V138 L130 168 L180 138 L230 168 L256 138 V178"/>
+    <!-- Base with center notch -->
+    <path d="M36 178 H155 Q180 198 205 178 H324"/>
+  </g>
+</svg>

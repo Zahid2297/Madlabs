@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MadLabs Global — Website
 
-## Getting Started
+Premium consultancy website for **MadLabs Global**, redesigned in the spirit of [clevante.cz](https://clevante.cz/) — dark atmospheric layout, colossal typography, and scroll-driven GSAP motion — while keeping MadLabs content and brand colors (`#5D69AE`, `#FFBC00`).
 
-First, run the development server:
+## Stack
+
+- **Next.js 16** (App Router) + **React 19** + **TypeScript**
+- **Tailwind CSS v4**
+- **GSAP** (`ScrollTrigger`, `SplitText`)
+- **Lenis** smooth scrolling
+- **Nodemailer** contact API
+- Unsplash imagery + MadLabs logo asset
+
+## Getting started
 
 ```bash
+npm install
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Email (Nodemailer)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Configure `.env.local`:
 
-## Learn More
+```env
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_SECURE=false
+SMTP_USER=your-email@gmail.com
+SMTP_PASS=your-app-password
+CONTACT_TO=contact@madlabsglobal.com
+CONTACT_FROM="MadLabs Global <noreply@madlabsglobal.com>"
+```
 
-To learn more about Next.js, take a look at the following resources:
+`POST /api/contact` sends inquiries to `CONTACT_TO`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Pages
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Route | Purpose |
+| --- | --- |
+| `/` | Home — hero, services, who we are, presence, FAQ, contact |
+| `/services` | Services index |
+| `/services/[slug]` | Individual service pages |
+| `/about` | Mission, vision, accomplishments, offices |
+| `/contact` | Form + office list |
+| `/career` | Open roles + job alert CTA |
+| `/privacy` | Privacy policy |
 
-## Deploy on Vercel
+## Design notes
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Brand-first hero with GSAP SplitText + ScrollTrigger parallax
+- Service rows inspired by clevante’s editorial list pattern
+- MadLabs periwinkle + gold accents on a near-black canvas
+- Content sourced from [madlabsglobal.com](https://madlabsglobal.com/)

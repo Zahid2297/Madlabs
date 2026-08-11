@@ -88,6 +88,11 @@ html {
   background: var(--bg);
 }
 
+html.native-scroll,
+html.native-scroll body {
+  scroll-behavior: auto;
+}
+
 html.lenis,
 html.lenis body {
   height: auto;
@@ -274,10 +279,6 @@ img {
   background: rgba(93, 105, 174, 0.05);
 }
 
-.faq-item[open] summary .faq-icon {
-  transform: rotate(45deg);
-}
-
 .faq-item summary::-webkit-details-marker {
   display: none;
 }
@@ -298,6 +299,231 @@ img {
 
 .input-field::placeholder {
   color: var(--muted);
+}
+
+.contact-glow {
+  width: 100%;
+}
+
+.contact-form {
+  border: 0;
+  background: transparent;
+  padding: 1.25rem 1.15rem 1.35rem;
+}
+
+@media (min-width: 640px) {
+  .contact-form {
+    padding: 1.5rem 1.45rem 1.55rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .contact-form {
+    padding: 1.85rem 1.85rem 1.9rem;
+  }
+}
+
+.contact-field {
+  display: block;
+}
+
+.contact-field > span {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  margin-bottom: 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.contact-field > span em {
+  font-style: normal;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  font-size: 0.78rem;
+  opacity: 0.7;
+}
+
+.contact-field input,
+.contact-field select,
+.contact-field textarea {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--fg);
+  padding: 0.7rem 0 0.85rem;
+  outline: none;
+  transition: border-color 0.25s ease;
+  font: inherit;
+  appearance: none;
+}
+
+.contact-field select {
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+    linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position:
+    calc(100% - 12px) calc(50% + 2px),
+    calc(100% - 7px) calc(50% + 2px);
+  background-size:
+    5px 5px,
+    5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 1.5rem;
+}
+
+.contact-field textarea {
+  resize: vertical;
+  min-height: 7rem;
+  line-height: 1.55;
+}
+
+.contact-field input:focus,
+.contact-field select:focus,
+.contact-field textarea:focus {
+  border-color: var(--accent);
+}
+
+.contact-field input::placeholder,
+.contact-field textarea::placeholder {
+  color: color-mix(in srgb, var(--muted) 75%, transparent);
+}
+
+html[data-theme="light"] .contact-glow {
+  border-color: rgba(95, 104, 174, 0.18) !important;
+  box-shadow:
+    rgba(95, 104, 174, 0.08) 0 1px 2px,
+    rgba(95, 104, 174, 0.06) 0 8px 24px !important;
+}
+
+.faq-list {
+  position: relative;
+}
+
+.faq-list-glow {
+  pointer-events: none;
+  position: absolute;
+  inset: -8% -6% auto auto;
+  width: min(420px, 70%);
+  height: min(280px, 50%);
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in srgb, var(--purple) 22%, transparent),
+    transparent 68%
+  );
+  filter: blur(8px);
+  opacity: 0.55;
+}
+
+.faq-row {
+  position: relative;
+  border-bottom: 1px solid var(--line);
+  transition: background 0.35s ease;
+}
+
+.faq-row:first-child {
+  border-top: 1px solid var(--line);
+}
+
+.faq-row.is-open {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--surface) 88%, transparent) 0%,
+    transparent 100%
+  );
+}
+
+.faq-mark {
+  display: block;
+  width: 3px;
+  height: 1.15rem;
+  border-radius: 999px;
+  background: var(--line);
+  transition:
+    background 0.35s ease,
+    box-shadow 0.35s ease,
+    transform 0.35s var(--ease-out);
+}
+
+.faq-row.is-open .faq-mark,
+.faq-trigger:hover .faq-mark {
+  background: linear-gradient(180deg, #894e9f, #5f68ae);
+  box-shadow: 0 0 16px rgba(137, 78, 159, 0.35);
+  transform: scaleY(1.15);
+}
+
+.faq-card,
+.faq-trigger {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.faq-trigger {
+  cursor: pointer;
+}
+
+.faq-icon {
+  position: relative;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--blue);
+}
+
+.faq-icon-bar {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 11px;
+  height: 1.5px;
+  border-radius: 999px;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+  transition: transform 0.35s var(--ease-out), opacity 0.25s ease;
+}
+
+.faq-icon-bar-v {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.faq-icon.is-open,
+.faq-trigger:hover .faq-icon {
+  border-color: color-mix(in srgb, var(--blue) 45%, var(--line));
+  background: var(--accent-soft);
+}
+
+.faq-icon.is-open .faq-icon-bar-v {
+  transform: translate(-50%, -50%) rotate(90deg) scaleY(0);
+  opacity: 0;
+}
+
+.faq-answer {
+  border-left: 3px solid transparent;
+  margin-left: 0;
+}
+
+.faq-row.is-open .faq-answer {
+  border-left-color: color-mix(in srgb, var(--purple) 45%, var(--blue));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .faq-row:not(.is-open):hover {
+    background: color-mix(in srgb, var(--surface) 40%, transparent);
+  }
+}
+
+html[data-theme="light"] .faq-list-glow {
+  opacity: 0.35;
+}
+
+html[data-theme="light"] .faq-row.is-open {
+  background: linear-gradient(
+    90deg,
+    rgba(95, 104, 174, 0.08) 0%,
+    transparent 100%
+  );
 }
 
 .btn {
@@ -345,12 +571,14 @@ img {
 
 .cta-started {
   position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
+  justify-content: center;
+  gap: 0;
   overflow: hidden;
   isolation: isolate;
-  padding: 0.95rem 1.65rem;
+  padding: 0.95rem 1.75rem;
   border-radius: 999px;
   border: 1px solid var(--cta-border);
   background: transparent;
@@ -358,6 +586,10 @@ img {
   font-size: 0.92rem;
   font-weight: 600;
   letter-spacing: 0.02em;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
   transition:
     transform 0.45s var(--ease-out),
     border-color 0.35s ease,
@@ -372,6 +604,7 @@ img {
   background: linear-gradient(105deg, #894e9f 0%, #5f68ae 100%);
   opacity: 0;
   transition: opacity 0.4s ease;
+  pointer-events: none;
 }
 
 .cta-started-shine {
@@ -389,11 +622,7 @@ img {
   );
   transform: skewX(-18deg);
   transition: left 0.55s var(--ease-out);
-}
-
-.cta-started-arrow {
-  display: inline-block;
-  transition: transform 0.4s var(--ease-out);
+  pointer-events: none;
 }
 
 .cta-started:hover {
@@ -413,12 +642,13 @@ img {
   left: 120%;
 }
 
-.cta-started:hover .cta-started-arrow {
-  transform: translateX(4px);
-}
-
 .cta-started:active {
   transform: translateY(-1px);
+}
+
+.cta-started:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent) 70%, white);
+  outline-offset: 3px;
 }
 
 /* Custom cursor — desktop fine pointers only */
@@ -616,7 +846,7 @@ a.menu-link-enter {
 }
 
 .svc-sticky-stack {
-  padding-bottom: 10vh;
+  padding-bottom: clamp(2rem, 6vh, 4rem);
 }
 
 .svc-sticky-card {
@@ -628,6 +858,28 @@ a.menu-link-enter {
   .svc-sticky-card {
     position: relative !important;
     top: auto !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .svc-sticky-card {
+    position: relative !important;
+    top: auto !important;
+  }
+
+  .svc-sticky-stack {
+    padding-bottom: 0;
+  }
+}
+
+/* Desktop: stacked stickies shouldn't steal clicks from sections below */
+@media (min-width: 901px) {
+  .svc-sticky-card {
+    pointer-events: none;
+  }
+
+  .svc-sticky-card-panel {
+    pointer-events: auto;
   }
 }
 
@@ -668,21 +920,6 @@ a.menu-link-enter {
   }
 }
 
-.faq-item {
-  transition: background 0.3s ease, padding-left 0.35s var(--ease-out);
-}
-
-.faq-item:hover {
-  padding-left: 0.4rem;
-}
-
-.faq-item summary span:first-child {
-  transition: color 0.3s ease;
-}
-
-.faq-item:hover summary span:first-child {
-  color: #f6fcff;
-}
 
 .project-card {
   transition: box-shadow 0.45s ease;
@@ -833,10 +1070,6 @@ html[data-theme="light"] .btn-ghost:hover {
   border-color: rgba(26, 29, 43, 0.28);
 }
 
-html[data-theme="light"] .faq-item:hover summary span:first-child {
-  color: var(--fg);
-}
-
 html[data-theme="light"] .menu-link:hover .menu-link-label {
   background: linear-gradient(105deg, #894e9f 0%, #5f68ae 70%, #1a1d2b 120%);
   -webkit-background-clip: text;
@@ -862,13 +1095,4 @@ html[data-theme="light"] .project-card:hover {
 html[data-theme="light"] .svc-card:hover {
   background: rgba(255, 255, 255, 0.7);
   box-shadow: 0 20px 44px rgba(50, 56, 90, 0.12);
-}
-
-.contact-panel {
-  border: 1px solid var(--line);
-  background: color-mix(in srgb, var(--surface) 88%, transparent);
-}
-
-html[data-theme="light"] .contact-panel {
-  background: #f7f8fc;
 }

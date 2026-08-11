@@ -4,18 +4,45 @@ import { useEffect } from "react";
 import Lenis from "lenis";
 import { gsap, registerGsap, ScrollTrigger } from "@/lib/gsap";
 
+function preferNativeScroll() {
+  if (typeof window === "undefined") return true;
+  const coarse = window.matchMedia("(pointer: coarse)").matches;
+  const noHover = window.matchMedia("(hover: none)").matches;
+  const narrow = window.matchMedia("(max-width: 900px)").matches;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  return coarse || noHover || narrow || reduced;
+}
+
 export default function SmoothScroll({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     registerGsap();
 
+    const onResize = () => ScrollTrigger.refresh();
+    window.addEventListener("resize", onResize);
+
+    void document.fonts.ready.then(() => {
+      ScrollTrigger.refresh();
+    });
+
+    // Native scroll on touch/mobile — Lenis often feels stuck on direction changes
+    if (preferNativeScroll()) {
+      document.documentElement.classList.add("native-scroll");
+      ScrollTrigger.refresh();
+      return () => {
+        window.removeEventListener("resize", onResize);
+        document.documentElement.classList.remove("native-scroll");
+      };
+    }
+
     const lenis = new Lenis({
-      duration: 1.15,
+      duration: 1.05,
       smoothWheel: true,
-      touchMultiplier: 1.35,
+      syncTouch: false,
+      touchMultiplier: 1,
       autoRaf: false,
     });
 
-    // Keep ScrollTrigger in sync with Lenis (per GSAP + smooth-scroll guidance)
+    window.__lenis = lenis;
     lenis.on("scroll", ScrollTrigger.update);
 
     const ticker = (time: number) => {
@@ -24,19 +51,11 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     gsap.ticker.add(ticker);
     gsap.ticker.lagSmoothing(0);
 
-    const onResize = () => ScrollTrigger.refresh();
-    window.addEventListener("resize", onResize);
-
-    // Fonts/layout settle → refresh trigger positions
-    void document.fonts.ready.then(() => {
-      ScrollTrigger.refresh();
-    });
-
     return () => {
       window.removeEventListener("resize", onResize);
       gsap.ticker.remove(ticker);
+      window.__lenis = null;
       lenis.destroy();
-      ScrollTrigger.getAll().forEach((t) => t.kill());
     };
   }, []);
 

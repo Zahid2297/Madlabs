@@ -87,9 +87,6 @@ export default function ServicesSection() {
                       <span className="cta-started-bg" aria-hidden />
                       <span className="cta-started-shine" aria-hidden />
                       <span className="relative z-10">Learn More</span>
-                      <span className="cta-started-arrow relative z-10" aria-hidden>
-                        →
-                      </span>
                     </Link>
                   </div>
                 </div>

@@ -4,6 +4,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 import CustomCursor from "@/components/layout/CustomCursor";
+import HashScroll from "@/components/layout/HashScroll";
 import { site } from "@/data/content";
 import "./globals.css";
 
@@ -53,6 +54,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <div className="grain" aria-hidden />
         <CustomCursor />
         <SmoothScroll>
+          <HashScroll />
           <Header />
           <main className="flex-1">{children}</main>
           <Footer />

@@ -1,10 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { navLinks, site } from "@/data/content";
 import ThemeToggle from "@/components/layout/ThemeToggle";
+import AnchorLink from "@/components/ui/AnchorLink";
+import { scrollToId } from "@/lib/scroll";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -40,6 +41,8 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, [open]);
 
+  const closeMenu = () => setOpen(false);
+
   return (
     <>
       <header
@@ -48,11 +51,18 @@ export default function Header() {
         }`}
       >
         <div className="shell flex h-[4.25rem] items-center justify-between bg-transparent md:h-[5rem]">
-          <Link
+          <AnchorLink
             href="/#home"
             className="group relative z-[60] inline-flex items-center"
-            onClick={() => setOpen(false)}
-            aria-label={site.name}
+            onNavigate={closeMenu}
+            onClick={(e) => {
+              closeMenu();
+              if (window.location.pathname === "/" || window.location.pathname === "") {
+                e.preventDefault();
+                scrollToId("home");
+              }
+            }}
+            aria-label={`${site.name} — Home`}
           >
             <Image
               src="/brand/logo.png"
@@ -62,7 +72,7 @@ export default function Header() {
               priority
               className="h-8 w-auto object-contain transition duration-300 group-hover:opacity-95 md:h-10 lg:h-11"
             />
-          </Link>
+          </AnchorLink>
 
           <div className="relative z-[60] flex items-center gap-2 md:gap-3">
             <ThemeToggle />
@@ -96,15 +106,17 @@ export default function Header() {
             ? "pointer-events-auto visible opacity-100"
             : "pointer-events-none invisible opacity-0"
         }`}
+        aria-hidden={!open}
       >
         <div className="menu-glow" aria-hidden />
         <nav className="shell relative flex h-full flex-col justify-center pb-16 pt-28">
           <ul className="flex flex-col">
             {navLinks.map((link, i) => (
               <li key={link.href}>
-                <Link
+                <AnchorLink
                   href={link.href}
-                  onClick={() => setOpen(false)}
+                  onNavigate={closeMenu}
+                  tabIndex={open ? 0 : -1}
                   className={`menu-link group flex items-baseline gap-4 border-b border-[var(--line)] py-4 md:py-5 ${
                     open ? "menu-link-enter" : ""
                   }`}
@@ -117,18 +129,13 @@ export default function Header() {
                     <span className="menu-link-label">{link.label}</span>
                     <span className="menu-link-underline" aria-hidden />
                   </span>
-                  <span
-                    className="ml-auto hidden translate-x-2 text-sm text-[var(--muted)] opacity-0 transition duration-400 group-hover:translate-x-0 group-hover:opacity-100 md:inline"
-                    aria-hidden
-                  >
-                    →
-                  </span>
-                </Link>
+                </AnchorLink>
               </li>
             ))}
           </ul>
           <a
             href={`mailto:${site.email}`}
+            tabIndex={open ? 0 : -1}
             className={`mt-12 inline-flex w-fit text-sm text-[var(--muted)] transition hover:text-[var(--fg)] ${
               open ? "menu-link-enter" : ""
             }`}

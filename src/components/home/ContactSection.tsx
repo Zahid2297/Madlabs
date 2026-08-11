@@ -7,46 +7,57 @@ import ContactForm from "@/components/contact/ContactForm";
 
 export default function ContactSection() {
   return (
-    <section id="contact" className="section scroll-mt-20">
+    <section id="contact" className="section section-bg-black scroll-mt-20">
       <div className="shell">
-        <div className="relative mb-10 md:mb-14">
+        <div className="mb-10 md:mb-14">
           <SplitHeading text="Contact" className="colossal" type="chars" />
-          <div className="pointer-events-none absolute inset-x-0 bottom-[0.18em] h-px bg-[var(--line)]" />
         </div>
 
-        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+        <div className="grid gap-10 md:gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16 lg:items-start">
           <div>
             <Reveal>
-              <p className="display heading-gradient max-w-md text-[clamp(1.5rem,3vw,2.4rem)] leading-[1.1]">
-                Have a project? Write to us — we&apos;ll reply soon.
+              <p className="display heading-gradient max-w-md text-[clamp(1.45rem,3vw,2.35rem)] leading-[1.12]">
+                Tell us what you&apos;re building.
               </p>
             </Reveal>
-            <Reveal delay={0.08} className="mt-8 space-y-5 text-[var(--muted)]">
-              <div className="group">
-                <p className="text-xs uppercase tracking-[0.16em] text-[var(--gold)]">Email</p>
+            <Reveal delay={0.06}>
+              <p className="mt-4 max-w-sm text-[0.95rem] leading-relaxed text-[var(--muted)] md:text-[0.98rem]">
+                Share a short brief — we&apos;ll come back with a clear next step.
+              </p>
+            </Reveal>
+
+            <Reveal delay={0.1} className="mt-8 space-y-5 md:mt-9 md:space-y-6">
+              <div>
+                <p className="text-[0.68rem] font-medium uppercase tracking-[0.18em] text-[var(--blue)]">
+                  Email
+                </p>
                 <a
                   href={`mailto:${site.email}`}
-                  className="mt-1 block text-lg text-[var(--fg)] transition duration-300 group-hover:translate-x-1 hover:text-[var(--purple)]"
+                  className="mt-2 inline-block break-all text-[1rem] text-[var(--fg)] transition hover:text-[var(--purple)] md:text-[1.05rem]"
                 >
                   {site.email}
                 </a>
               </div>
-              <div className="group">
-                <p className="text-xs uppercase tracking-[0.16em] text-[var(--gold)]">Phone</p>
-                {site.phones.map((phone) => (
-                  <a
-                    key={phone}
-                    href={`tel:${phone.replace(/\s/g, "")}`}
-                    className="mt-1 block text-lg text-[var(--fg)] transition duration-300 hover:translate-x-1 hover:text-[var(--purple)]"
-                  >
-                    {phone}
-                  </a>
-                ))}
+              <div>
+                <p className="text-[0.68rem] font-medium uppercase tracking-[0.18em] text-[var(--blue)]">
+                  Phone
+                </p>
+                <div className="mt-2 space-y-1">
+                  {site.phones.map((phone) => (
+                    <a
+                      key={phone}
+                      href={`tel:${phone.replace(/\s/g, "")}`}
+                      className="block text-[1rem] text-[var(--fg)] transition hover:text-[var(--purple)] md:text-[1.05rem]"
+                    >
+                      {phone}
+                    </a>
+                  ))}
+                </div>
               </div>
             </Reveal>
           </div>
 
-          <Reveal>
+          <Reveal delay={0.08} className="min-w-0">
             <ContactForm />
           </Reveal>
         </div>

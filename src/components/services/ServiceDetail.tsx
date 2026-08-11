@@ -1,10 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import type { Service } from "@/data/services";
 import type { ServicePageContent } from "@/data/servicePages";
+import AnchorLink from "@/components/ui/AnchorLink";
 
 type Props = {
   service: Service;
@@ -37,12 +37,12 @@ export default function ServiceDetail({ service, page }: Props) {
   return (
     <div className="section-bg-black min-h-screen pb-24 pt-28 md:pt-32">
       <div className="shell">
-        <Link
+        <AnchorLink
           href="/#services"
           className="inline-flex items-center gap-2 text-sm text-[var(--muted)] transition hover:text-[var(--fg)]"
         >
-          <span aria-hidden>←</span> All services
-        </Link>
+          All services
+        </AnchorLink>
 
         <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_0.9fr] lg:items-end lg:gap-14">
           <div>
@@ -135,20 +135,17 @@ export default function ServiceDetail({ service, page }: Props) {
         </div>
 
         <div className="mt-16 flex flex-wrap items-center gap-4 border-t border-[var(--line)] pt-10">
-          <Link href="/#contact" className="cta-started">
+          <AnchorLink href="/#contact" className="cta-started">
             <span className="cta-started-bg" aria-hidden />
             <span className="cta-started-shine" aria-hidden />
             <span className="relative z-10">Get Started Now</span>
-            <span className="cta-started-arrow relative z-10" aria-hidden>
-              →
-            </span>
-          </Link>
-          <Link
+          </AnchorLink>
+          <AnchorLink
             href="/#services"
             className="text-sm text-[var(--muted)] transition hover:text-[var(--fg)]"
           >
             Back to services
-          </Link>
+          </AnchorLink>
         </div>
       </div>
     </div>

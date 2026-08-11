@@ -1,5 +1,7 @@
-import Link from "next/link";
+"use client";
+
 import { site } from "@/data/content";
+import AnchorLink from "@/components/ui/AnchorLink";
 
 const links = [
   { href: "/#services", label: "Services" },
@@ -20,9 +22,12 @@ export default function Footer() {
       <div className="shell pb-10 pt-16 md:pb-12 md:pt-20">
         <div className="flex flex-col gap-10 md:flex-row md:items-end md:justify-between md:gap-12">
           <div>
-            <p className="display text-heading-gradient text-3xl md:text-4xl">
+            <AnchorLink
+              href="/#home"
+              className="display text-heading-gradient text-3xl transition hover:opacity-90 md:text-4xl"
+            >
               {site.shortName.toUpperCase()}
-            </p>
+            </AnchorLink>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-[var(--footer-fg)]">
               What can we do for you? Write to{" "}
               <a
@@ -40,13 +45,13 @@ export default function Footer() {
             aria-label="Footer"
           >
             {links.map((link) => (
-              <Link
+              <AnchorLink
                 key={link.href}
                 href={link.href}
                 className="transition hover:text-[var(--fg)]"
               >
                 {link.label}
-              </Link>
+              </AnchorLink>
             ))}
           </nav>
         </div>

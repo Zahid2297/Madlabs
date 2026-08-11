@@ -2,9 +2,9 @@
 
 import { useCallback, useEffect, useState } from "react";
 import dynamic from "next/dynamic";
-import Link from "next/link";
 import DepthText from "@/components/DepthText";
 import SkilledIn from "@/components/home/SkilledIn";
+import AnchorLink from "@/components/ui/AnchorLink";
 import { useTheme } from "@/lib/theme";
 
 const GradientWaves = dynamic(() => import("@/components/GradientWaves"), {
@@ -130,14 +130,11 @@ export default function Hero() {
           </p>
 
           <div className="mt-9 flex justify-center md:mt-10">
-            <Link href="/#contact" className="cta-started">
+            <AnchorLink href="/#contact" className="cta-started">
               <span className="cta-started-bg" aria-hidden />
               <span className="cta-started-shine" aria-hidden />
               <span className="relative z-10">Get Started Now</span>
-              <span className="cta-started-arrow relative z-10" aria-hidden>
-                →
-              </span>
-            </Link>
+            </AnchorLink>
           </div>
         </div>
       </div>
